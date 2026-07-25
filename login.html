@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود / ثبت‌نام | دانش‌یار</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden">
+
+  <div class="w-full max-w-md glass-panel p-8 rounded-2xl border border-slate-800/80 shadow-2xl space-y-6 relative">
+    
+    <div class="flex items-center justify-between">
+      <a href="index.html" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs transition-all" title="بازگشت به صفحه اصلی">
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <button onclick="toggleTheme()" class="theme-toggle-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all text-xs font-semibold flex items-center gap-1">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+
+    <div class="text-center space-y-2">
+      <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white font-black mx-auto shadow-md">
+        <i class="fa-solid fa-graduation-cap text-xl"></i>
+      </div>
+      <h2 id="authTitle" class="text-2xl font-black tracking-tight text-slate-100">ورود به حساب</h2>
+      <p id="authSubtitle" class="text-xs text-slate-400">اطلاعات حساب خود را وارد کنید</p>
+    </div>
+
+    <div class="flex rounded-2xl bg-slate-900/80 p-1 border border-slate-800">
+      <button id="tabLogin" onclick="switchMode('login')" class="flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-900 bg-slate-100 shadow">
+        ورود
+      </button>
+      <button id="tabRegister" onclick="switchMode('register')" class="flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-400 hover:text-slate-200">
+        ثبت‌نام
+      </button>
+    </div>
+
+    <div id="alertBox" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
+
+    <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+      <div id="fieldFullName" class="hidden space-y-1.5">
+        <label class="block text-xs font-bold text-slate-300">نام و نام خانوادگی</label>
+        <div class="relative">
+          <i class="fa-solid fa-user text-slate-500 absolute right-3.5 top-3.5 text-xs"></i>
+          <input type="text" id="inputName" placeholder="مثلاً: عامر" class="w-full py-2.5 pr-10 pl-3 text-xs">
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-slate-300">نام کاربری (لاتین)</label>
+        <div class="relative">
+          <i class="fa-solid fa-at text-slate-500 absolute right-3.5 top-3.5 text-xs"></i>
+          <input type="text" id="inputUsername" required placeholder="مثلاً: amer_m" class="w-full py-2.5 pr-10 pl-3 text-xs" dir="ltr">
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-slate-300">رمز عبور (حداقل ۶ کاراکتر)</label>
+        <div class="relative">
+          <i class="fa-solid fa-key text-slate-500 absolute right-3.5 top-3.5 text-xs"></i>
+          <input type="password" id="inputPassword" required minlength="6" placeholder="••••••••" class="w-full py-2.5 pr-10 pl-3 text-xs" dir="ltr">
+        </div>
+      </div>
+
+      <div id="fieldGrade" class="hidden space-y-1.5">
+        <label class="block text-xs font-bold text-slate-300">پایه تحصیلی</label>
+        <select id="selectGrade" class="w-full py-2.5 px-3 text-xs">
+          <option value="پایه هفتم" selected>پایه هفتم (متوسطه اول)</option>
+          <option value="پایه هشتم">پایه هشتم (متوسطه اول)</option>
+          <option value="پایه نهم">پایه نهم (متوسطه اول)</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full py-3.5 bg-slate-100 hover:bg-white text-slate-900 font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+        <span id="submitText">ورود به حساب</span>
+        <i class="fa-solid fa-arrow-left text-xs"></i>
+      </button>
+    </form>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    let currentMode = 'login';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const title = document.getElementById('authTitle');
+      const subtitle = document.getElementById('authSubtitle');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const fieldFullName = document.getElementById('fieldFullName');
+      const fieldGrade = document.getElementById('fieldGrade');
+      const submitText = document.getElementById('submitText');
+      const alertBox = document.getElementById('alertBox');
+      
+      alertBox.classList.add('hidden');
+
+      if (mode === 'register') {
+        title.innerText = 'ایجاد حساب کاربری';
+        subtitle.innerText = 'اطلاعات خود را وارد کنید';
+        tabRegister.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-900 bg-slate-100 shadow';
+        tabLogin.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-400 hover:text-slate-200';
+        fieldFullName.classList.remove('hidden');
+        fieldGrade.classList.remove('hidden');
+        submitText.innerText = 'ثبت‌نام و ورود';
+      } else {
+        title.innerText = 'ورود به حساب';
+        subtitle.innerText = 'اطلاعات حساب خود را وارد کنید';
+        tabLogin.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-900 bg-slate-100 shadow';
+        tabRegister.className = 'flex-1 py-2.5 text-xs font-bold rounded-xl transition-all text-slate-400 hover:text-slate-200';
+        fieldFullName.classList.add('hidden');
+        fieldGrade.classList.add('hidden');
+        submitText.innerText = 'ورود به حساب';
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('alertBox');
+      const submitBtn = document.getElementById('submitBtn');
+      const username = document.getElementById('inputUsername').value;
+      const password = document.getElementById('inputPassword').value;
+
+      if (currentMode === 'register' && password.length < 6) {
+        showAlert('رمز عبور باید حداقل ۶ کاراکتر باشد.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70');
+      alertBox.classList.add('hidden');
+
+      try {
+        if (currentMode === 'register') {
+          const name = document.getElementById('inputName').value || username;
+          const grade = document.getElementById('selectGrade').value;
+          await registerUser(name, username, password, grade);
+        } else {
+          await loginUser(username, password);
+        }
+        
+        showAlert('ورود با موفقیت انجام شد...', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 600);
+      } catch (err) {
+        showAlert(err.message || 'خطایی رخ داد.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70');
+      }
+    }
+
+    function showAlert(msg, type) {
+      const alertBox = document.getElementById('alertBox');
+      alertBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-400', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-400');
+      if (type === 'success') {
+        alertBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-400');
+      } else {
+        alertBox.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-400');
+      }
+      alertBox.innerText = msg;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode') === 'register') {
+      switchMode('register');
+    }
+  </script>
+</body>
+</html>

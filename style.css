@@ -1,0 +1,180 @@
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+}
+
+:root {
+  /* Awwwards Minimalist Palette - Dark Mode Default */
+  --bg-primary: #0d0f14;
+  --bg-card: rgba(22, 25, 34, 0.85);
+  --bg-card-solid: #161922;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --input-bg: #12151e;
+  --input-border: #27272a;
+  --accent-black: #ffffff;
+  --accent-text: #0f172a;
+  --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  direction: rtl;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.light {
+  /* Awwwards Minimalist Palette - Light Mode (Soft Off-White, Gentle on Eyes) */
+  --bg-primary: #ebebee;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-card-solid: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.18);
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #64748b;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --accent-black: #18181b;
+  --accent-text: #ffffff;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Glass & Card Panels */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-hover);
+}
+
+/* Inputs, Selects & Textareas */
+input, select, textarea {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--text-main) !important;
+  font-family: inherit !important;
+  border-radius: 0.875rem !important;
+  transition: all 0.2s ease !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-dim) !important;
+  opacity: 0.8;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #3b82f6 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+body.light input:focus, 
+body.light select:focus, 
+body.light textarea:focus {
+  border-color: #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Light Mode Overrides for High Contrast Legibility */
+body.light .text-slate-100,
+body.light .text-slate-200,
+body.light .text-white {
+  color: #0f172a !important;
+}
+
+body.light .text-slate-300,
+body.light .text-slate-400 {
+  color: #334155 !important;
+}
+
+body.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+body.light .bg-slate-900,
+body.light .bg-slate-900\/90,
+body.light .bg-slate-900\/80,
+body.light .bg-slate-900\/60,
+body.light .bg-slate-900\/50 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.light .border-slate-800,
+body.light .border-slate-800\/80,
+body.light .border-slate-800\/60 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Navigation items Awwwards pill style */
+.nav-item {
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.nav-item.active {
+  background-color: #f4f4f5;
+  color: #0f172a !important;
+  border: 1px solid #e4e4e7 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+body.light .nav-item.active {
+  background-color: #18181b;
+  color: #ffffff !important;
+  border-color: #18181b !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+
+

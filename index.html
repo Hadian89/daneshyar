@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دانش‌یار | برنامه‌ریزی تحصیلی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <header class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 text-white font-black flex items-center justify-center shadow-md">
+        <i class="fa-solid fa-graduation-cap text-lg"></i>
+      </div>
+      <div>
+        <h1 class="font-black text-xl tracking-tight text-slate-100">دانش‌یار</h1>
+        <p class="text-[11px] text-slate-400 font-medium">برنامه‌ریزی درسی و تحصیلی</p>
+      </div>
+    </div>
+
+    <div id="landingHeaderNav" class="flex items-center gap-2 sm:gap-3">
+      <button onclick="toggleTheme()" class="theme-toggle-btn px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all text-xs font-semibold flex items-center gap-1">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <button onclick="openLandingGuide()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all text-xs font-semibold flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-question text-amber-400"></i>
+        <span class="hidden sm:inline">راهنما</span>
+      </button>
+
+      <div id="authNavButtons" class="flex items-center gap-2">
+        <a href="login.html?mode=login" class="px-4 py-2 text-xs font-bold text-slate-300 hover:text-white transition-colors">ورود</a>
+        <a href="login.html?mode=register" class="px-5 py-2.5 text-xs font-bold bg-slate-100 hover:bg-white text-slate-900 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">ثبت‌نام</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 flex flex-col justify-center">
+    <div class="text-center max-w-3xl mx-auto space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-700/60 bg-slate-900/60 text-slate-300 text-xs font-semibold backdrop-blur-md">
+        <i class="fa-solid fa-sparkles text-amber-400"></i>
+        <span>برنامه‌ریزی آسان برای برنامه‌ریزی دروس</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-6xl font-black leading-tight tracking-tight text-slate-100">
+        برنامه‌ریزی تحصیلی، <br>
+        <span class="text-amber-400">ساده و منظم</span>
+      </h2>
+
+      <p class="text-slate-400 text-sm sm:text-lg leading-relaxed font-normal">
+        جدول برنامه هفتگی، لیست تکالیف روزانه، تاریخ امتحانات و ثبت زمان مطالعه در یک محیط ساده و منظم.
+      </p>
+
+      <div id="landingCTA" class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a href="login.html?mode=register" class="w-full sm:w-auto px-8 py-4 text-sm font-bold bg-slate-100 hover:bg-white text-slate-900 rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+          <span>شروع برنامه درسی</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <a href="login.html?mode=login" class="w-full sm:w-auto px-8 py-4 text-sm font-bold glass-panel text-slate-200 rounded-2xl transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>ورود به حساب</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 sm:mt-16">
+      <div class="glass-panel p-6 space-y-3 border border-slate-800/80 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-calendar-week"></i>
+        </div>
+        <h3 class="font-bold text-base text-slate-100">برنامه هفتگی دروس</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">تنظیم جدول برنامه‌ریزی روزهای هفته به تفکیک دروس.</p>
+      </div>
+
+      <div class="glass-panel p-6 space-y-3 border border-slate-800/80 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <h3 class="font-bold text-base text-slate-100">ثبت ساعات مطالعه</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">ثبت زمان مطالعه روزانه و مشاهده مجموع ساعات درسی.</p>
+      </div>
+
+      <div class="glass-panel p-6 space-y-3 border border-slate-800/80 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-list-check"></i>
+        </div>
+        <h3 class="font-bold text-base text-slate-100">تکالیف و امتحانات</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">علامت‌گذاری تکالیف انجام‌شده و تاریخ امتحانات پیش‌رو.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 border-t border-slate-800/60 mt-auto">
+    دانش‌یار | سامانه برنامه‌ریزی و مدیریت تحصیلی
+  </footer>
+
+  <div id="landingGuideModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-panel w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 rounded-3xl border border-slate-700/80 shadow-2xl space-y-6 relative">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-amber-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-slate-100">راهنمای استفاده از دانش‌یار</h3>
+            <p class="text-xs text-slate-400">راهنمای ساده برای برنامه‌ریزی دروس</p>
+          </div>
+        </div>
+        <button onclick="closeLandingGuide()" class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+          <h4 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">۱</span>
+            ثبت‌نام و ورود
+          </h4>
+          <p class="text-slate-400">یک حساب کاربری بسازید و پایه تحصیلی خود را مشخص کنید.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+          <h4 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs">۲</span>
+            تنظیم برنامه هفتگی
+          </h4>
+          <p class="text-slate-400">دروس هر روز هفته را مشخص کرده یا از برنامه پیش‌فرض استفاده کنید.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+          <h4 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">۳</span>
+            تکالیف و امتحانات
+          </h4>
+          <p class="text-slate-400">تکالیف مدرسه و تاریخ امتحانات را ثبت کنید تا چیزی فراموش نشود.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+          <h4 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">۴</span>
+            ثبت ساعات مطالعه
+          </h4>
+          <p class="text-slate-400">ساعات مطالعه روزانه خود به دقیقه را وارد کرده تا عملکرد خود را ببینید.</p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeLandingGuide()" class="px-6 py-2.5 bg-slate-100 text-slate-900 font-bold rounded-xl text-xs hover:bg-white transition-all">
+          متوجه شدم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    function openLandingGuide() {
+      document.getElementById('landingGuideModal').classList.remove('hidden');
+    }
+    function closeLandingGuide() {
+      document.getElementById('landingGuideModal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      let loggedUser = getLoggedInUser();
+      if (!loggedUser && localStorage.getItem('loggedInUser')) {
+        await fetchAllUsers();
+        loggedUser = getLoggedInUser();
+      }
+
+      if (loggedUser) {
+        const cta = document.getElementById('landingCTA');
+        if (cta) {
+          cta.innerHTML = `
+            <a href="dashboard.html" class="px-8 py-4 text-sm font-bold bg-slate-100 hover:bg-white text-slate-900 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-gauge-high"></i>
+              <span>ورود به حساب کاربری (${loggedUser.name || loggedUser.username})</span>
+            </a>
+          `;
+        }
+
+        const navBtns = document.getElementById('authNavButtons');
+        if (navBtns) {
+          navBtns.innerHTML = `
+            <a href="dashboard.html" class="px-5 py-2.5 text-xs font-bold bg-slate-100 hover:bg-white text-slate-900 rounded-xl shadow-md transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-gauge-high"></i>
+              <span>ورود به پنل (${loggedUser.name || loggedUser.username})</span>
+            </a>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

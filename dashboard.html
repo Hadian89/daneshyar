@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد برنامه‌ریزی | دانش‌یار</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="jalali.js"></script>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <header class="glass-panel sticky top-0 z-40 border-b border-slate-800/80 rounded-none px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <div class="flex items-center gap-4">
+        <a href="javascript:void(0)" onclick="switchTab('dashboard')" class="flex items-center gap-2.5 cursor-pointer">
+          <div class="w-9 h-9 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white font-black shadow-sm">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="font-black text-lg tracking-tight text-slate-100 hidden sm:inline">دانش‌یار</span>
+        </a>
+
+        <div class="flex items-center gap-2 pr-3 border-r border-slate-800/80">
+          <div id="navUserAvatar" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-bold flex items-center justify-center text-xs"></div>
+          <div>
+            <h3 id="navUserName" class="text-xs font-bold text-slate-100">کاربر</h3>
+            <p id="navUserGrade" class="text-[10px] text-slate-400">پایه تحصیلی</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1.5 font-semibold" title="تغییر پوسته">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button onclick="logoutUser()" class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 transition-colors text-xs flex items-center gap-1.5 font-bold">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="hidden sm:inline">خروج</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-8 pt-6">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar border-b border-slate-800">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item active px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>داشبورد</span>
+      </button>
+
+      <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-calendar-week"></i>
+        <span>برنامه هفتگی</span>
+      </button>
+
+      <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-list-check"></i>
+        <span>لیست تکالیف</span>
+      </button>
+
+      <button onclick="switchTab('exams')" data-tab="exams" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>زمان‌بندی امتحانات</span>
+      </button>
+
+      <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>ثبت مطالعه</span>
+      </button>
+
+      <button onclick="switchTab('notes')" data-tab="notes" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-note-sticky"></i>
+        <span>یادداشت‌ها</span>
+      </button>
+
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>پروفایل</span>
+      </button>
+
+      <button onclick="switchTab('guide')" data-tab="guide" class="nav-item px-4 py-2.5 rounded-xl text-xs font-bold transition-all border border-transparent text-amber-400 hover:text-amber-300 whitespace-nowrap flex items-center gap-2">
+        <i class="fa-solid fa-circle-question"></i>
+        <span>راهنما</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 flex-1">
+    
+    <div id="pane-dashboard" class="section-pane space-y-6 animate-fade-in">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <div class="glass-panel p-5 flex items-center gap-4 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">تکالیف باقی‌مانده</p>
+            <h3 id="dashPendingTasks" class="text-xl font-black text-slate-100 mt-1">0</h3>
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 flex items-center gap-4 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">امتحانات پیش‌رو</p>
+            <h3 id="dashExamsCount" class="text-xl font-black text-slate-100 mt-1">0</h3>
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 flex items-center gap-4 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-stopwatch"></i>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400">کل ساعات مطالعه</p>
+            <h3 id="dashStudyHours" class="text-xl font-black text-slate-100 mt-1">0 ساعت</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-panel p-6 space-y-4 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-bell text-purple-400"></i>
+              نزدیک‌ترین امتحان
+            </h3>
+            <button onclick="switchTab('exams')" class="text-xs text-purple-400 hover:underline">مشاهده همه</button>
+          </div>
+          <div id="dashUpcomingExam"></div>
+        </div>
+
+        <div class="glass-panel p-6 space-y-4 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-square-check text-blue-400"></i>
+              تکالیف اخیر
+            </h3>
+            <button onclick="switchTab('tasks')" class="text-xs text-blue-400 hover:underline">مدیریت تکالیف</button>
+          </div>
+          <div id="dashTopTasks" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-schedule" class="section-pane hidden space-y-6 animate-fade-in">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 glass-panel p-5 rounded-2xl border border-slate-800/80">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-calendar-week"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base text-slate-100 flex items-center gap-2">
+              <span>برنامه هفتگی مدرسه</span>
+              <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">جدول درسی</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">نام دروس را به صورت مستقیم در جدول زنگ‌های روزانه تایپ کنید و روی دکمه ذخیره بزنید</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="saveSchedule()" id="saveScheduleBtn" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-500/50 rounded-xl text-xs font-black shadow-lg transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-floppy-disk text-sm"></i>
+            <span id="saveScheduleBtnText">ذخیره برنامه هفتگی</span>
+          </button>
+
+          <button onclick="addPeriodRow()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5" title="افزودن زنگ جدید">
+            <i class="fa-solid fa-plus text-cyan-400"></i>
+            <span>+ زنگ جدید</span>
+          </button>
+
+          <button onclick="removePeriodRow()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5" title="حذف آخرین زنگ">
+            <i class="fa-solid fa-minus text-rose-400"></i>
+            <span>- حذف زنگ</span>
+          </button>
+
+          <button onclick="toggleWeekendDays()" id="toggleWeekendBtn" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar-plus text-amber-400"></i>
+            <span id="toggleWeekendText">پنج‌شنبه و جمعه</span>
+          </button>
+
+          <button onclick="resetScheduleToDefault()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-right text-blue-400"></i>
+            <span>بازنشانی</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="scheduleSaveStatus" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-between animate-fade-in">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-check text-sm"></i>
+          <span>تغییرات برنامه هفتگی شما با موفقیت ذخیره شد.</span>
+        </div>
+        <button onclick="document.getElementById('scheduleSaveStatus').classList.add('hidden')" class="text-xs hover:underline">بستن</button>
+      </div>
+
+      <div class="glass-panel p-4 sm:p-6 rounded-3xl border border-slate-800/80 shadow-2xl space-y-4 relative overflow-hidden">
+        <div class="flex items-center justify-center py-2 px-6 bg-slate-900/90 rounded-2xl border border-slate-800 w-fit mx-auto shadow-inner">
+          <h4 class="text-base sm:text-lg font-black tracking-wider text-amber-400 flex items-center gap-2">
+            <i class="fa-solid fa-star text-amber-300 text-xs"></i>
+            <span>جدول برنامه هفتگی</span>
+            <i class="fa-solid fa-star text-amber-300 text-xs"></i>
+          </h4>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800/90 bg-slate-950/60 p-1">
+          <div id="scheduleTableContainer"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/60">
+          <span class="text-[11px] text-slate-400 font-medium">نکته: پس از ویرایش نام دروس در جدول فوق، تغییرات به صورت خودکار ثبت موقت شده و با زدن دکمه «ذخیره برنامه هفتگی» بالایی قطعی می‌گردد.</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-tasks" class="section-pane hidden space-y-6 animate-fade-in">
+      <div>
+        <h3 class="font-black text-base text-slate-100">لیست تکالیف و تمرین‌ها</h3>
+        <p class="text-xs text-slate-400 mt-1">تکالیف و کارهای روزانه خود را وارد کنید</p>
+      </div>
+
+      <form onsubmit="addTask(event)" class="flex gap-2">
+        <input type="text" id="inputNewTask" placeholder="عنوان تکلیف جدید..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+        <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>افزودن</span>
+        </button>
+      </form>
+
+      <div id="taskList" class="space-y-2"></div>
+    </div>
+
+    <div id="pane-exams" class="section-pane hidden space-y-6 animate-fade-in">
+      <div>
+        <h3 class="font-black text-base text-slate-100">زمان‌بندی امتحانات</h3>
+        <p class="text-xs text-slate-400 mt-1">تاریخ امتحانات و آزمون‌های خود را ثبت کنید</p>
+      </div>
+
+      <form onsubmit="addExam(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input type="text" id="inputExamSubject" placeholder="نام درس (مثلاً: علوم تجربی)" class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+        
+        <div class="relative flex items-center">
+          <input type="text" id="inputExamDate" readonly onclick="openJalaliPicker('inputExamDate')" placeholder="انتخاب تاریخ شمسی..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500 cursor-pointer">
+          <button type="button" onclick="openJalaliPicker('inputExamDate')" class="absolute left-2.5 text-amber-400 hover:text-amber-300 p-1 text-xs">
+            <i class="fa-solid fa-calendar-days"></i>
+          </button>
+        </div>
+
+        <button type="submit" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl shadow-md transition-all py-2.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>ثبت آزمون</span>
+        </button>
+      </form>
+
+      <div id="examList" class="space-y-2"></div>
+    </div>
+
+    <div id="pane-analytics" class="section-pane hidden space-y-6 animate-fade-in">
+      <div>
+        <h3 class="font-black text-base text-slate-100">ثبت و تحلیل زمان مطالعه</h3>
+        <p class="text-xs text-slate-400 mt-1">مدت زمان مطالعه هر درس را ثبت کنید</p>
+      </div>
+
+      <div class="glass-panel p-6 flex items-center justify-between border border-cyan-500/30">
+        <div>
+          <p class="text-xs font-medium text-slate-400">مجموع زمان مطالعه ثبت‌شده</p>
+          <h2 id="analyticsTotalHours" class="text-2xl font-black text-cyan-400 mt-1.5">۰ دقیقه</h2>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center text-xl shadow-lg">
+          <i class="fa-solid fa-stopwatch"></i>
+        </div>
+      </div>
+
+      <form onsubmit="addStudyLog(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <input type="text" id="inputStudySubject" placeholder="نام درس مطالعه‌شده..." class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
+        <input type="number" id="inputStudyDuration" placeholder="مدت زمان (دقیقه)..." class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500">
+        
+        <div class="relative flex items-center">
+          <input type="text" id="inputStudyDate" readonly onclick="openJalaliPicker('inputStudyDate')" placeholder="تاریخ مطالعه..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500 cursor-pointer">
+          <button type="button" onclick="openJalaliPicker('inputStudyDate')" class="absolute left-2.5 text-amber-400 hover:text-amber-300 p-1 text-xs">
+            <i class="fa-solid fa-calendar-days"></i>
+          </button>
+        </div>
+
+        <button type="submit" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl shadow-md transition-all py-2.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>ثبت زمان</span>
+        </button>
+      </form>
+
+      <div id="studyLogList" class="space-y-2"></div>
+    </div>
+
+    <div id="pane-notes" class="section-pane hidden space-y-6 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-base text-slate-100">یادداشت‌های درسی</h3>
+          <p class="text-xs text-slate-400 mt-1">یادداشت‌ها و نکات درسی خود را اینجا بنویسید</p>
+        </div>
+        <button onclick="saveNotes()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>ذخیره یادداشت</span>
+        </button>
+      </div>
+
+      <div id="notesSaveStatus" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+        یادداشت‌ها ذخیره شدند.
+      </div>
+
+      <div class="glass-panel border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <textarea id="notesArea" oninput="autoSaveNotesDebounced()" placeholder="نکات مهم درسی، خلاصه مطالب یا یادداشت‌های خود را اینجا بنویسید..." class="w-full min-h-[350px] p-4 text-xs leading-relaxed border border-slate-800 rounded-xl focus:outline-none focus:border-blue-500 resize-y bg-slate-900/90 text-slate-100"></textarea>
+      </div>
+    </div>
+
+    <div id="pane-profile" class="section-pane hidden space-y-6 animate-fade-in">
+      <div>
+        <h3 class="font-black text-base text-slate-100">پروفایل و تنظیمات حساب</h3>
+        <p class="text-xs text-slate-400 mt-1">ویرایش نام، پایه تحصیلی و رمز عبور</p>
+      </div>
+
+      <div id="profileUpdateStatus" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs">
+        پروفایل بروزرسانی شد.
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onsubmit="updateProfile(event)" class="glass-panel p-6 space-y-4 border border-slate-800">
+          <h4 class="font-bold text-xs text-slate-200 border-b border-slate-800 pb-2">اطلاعات شخص</h4>
+          
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">نام و نام خانوادگی</label>
+            <input type="text" id="profileName" class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">نام کاربری</label>
+            <input type="text" id="profileUsername" disabled class="w-full bg-slate-900/50 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-500" dir="ltr">
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">پایه تحصیلی</label>
+            <select id="profileGrade" class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-100 focus:outline-none focus:border-blue-500">
+              <option value="پایه هفتم">پایه هفتم (متوسطه اول)</option>
+              <option value="پایه هشتم">پایه هشتم (متوسطه اول)</option>
+              <option value="پایه نهم">پایه نهم (متوسطه اول)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-300">رمز عبور جدید (اختیاری)</label>
+            <input type="password" id="profilePassword" placeholder="حداقل ۶ کاراکتر..." class="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-100 focus:outline-none focus:border-blue-500" dir="ltr">
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check"></i>
+            <span>ذخیره تغییرات</span>
+          </button>
+        </form>
+
+        <div class="glass-panel p-6 space-y-4 border border-rose-500/20 bg-rose-500/5 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-rose-400 font-bold text-xs">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>حذف حساب کاربری</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              با حذف حساب، تمام برنامه هفتگی، تکالیف، امتحانات و یادداشت‌های شما پاک خواهند شد.
+            </p>
+          </div>
+
+          <button onclick="deleteAccount()" class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-user-slash"></i>
+            <span>حذف کامل حساب کاربری</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-guide" class="section-pane hidden space-y-6 animate-fade-in">
+      <div class="glass-panel p-6 space-y-3 border border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 text-amber-400 flex items-center justify-center text-xl shadow-md">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <div>
+            <h2 class="font-black text-xl text-slate-100">راهنمای استفاده از سامانه دانش‌یار</h2>
+            <p class="text-xs text-slate-400">راهنمای بخش‌های مختلف برنامه</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 font-black text-xs flex items-center justify-center">۱</span>
+            <h3 class="font-bold text-sm text-slate-100">داشبورد اصلی</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            مشاهده خلاصه وضعیت تحصیلی، تعداد تکالیف، نزدیک‌ترین امتحان و کل زمان مطالعه.
+          </p>
+        </div>
+
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 font-black text-xs flex items-center justify-center">۲</span>
+            <h3 class="font-bold text-sm text-slate-100">برنامه هفتگی</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            تنظیم دروس روزهای مختلف هفته و افزودن یا حذف سریع دروس بدون کلیک‌های اضافه.
+          </p>
+        </div>
+
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-black text-xs flex items-center justify-center">۳</span>
+            <h3 class="font-bold text-sm text-slate-100">لیست تکالیف</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            افزودن تکالیف مدرسه و تیک زدن پس از انجام آن‌ها.
+          </p>
+        </div>
+
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 font-black text-xs flex items-center justify-center">۴</span>
+            <h3 class="font-bold text-sm text-slate-100">امتحانات و شمارش روزها</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ثبت تاریخ امتحانات با تقویم شمسی و مشاهده روزهای باقی‌مانده.
+          </p>
+        </div>
+
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 font-black text-xs flex items-center justify-center">۵</span>
+            <h3 class="font-bold text-sm text-slate-100">ثبت زمان مطالعه</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ثبت مدت زمان مطالعه روزانه به دقیقه و مشاهده مجموع کارکرد درسی.
+          </p>
+        </div>
+
+        <div class="glass-panel p-6 space-y-3 border border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 font-black text-xs flex items-center justify-center">۶</span>
+            <h3 class="font-bold text-sm text-slate-100">پوسته شب و روز</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            تغییر رنگ پوسته برای مطالعه بهتر در محیط‌های مختلف.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 text-center text-xs text-slate-400 border-t border-slate-800/60 mt-auto">
+    دانش‌یار | سامانه برنامه‌ریزی و مدیریت تحصیلی
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="jalali.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
